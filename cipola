@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipolla Advocacia</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    
+    html, body {
+      height: 100%;
+    }
+    
+    .hero-pattern {
+      background-image: 
+        linear-gradient(45deg, rgba(15, 23, 42, 0.05) 25%, transparent 25%), 
+        linear-gradient(-45deg, rgba(15, 23, 42, 0.05) 25%, transparent 25%), 
+        linear-gradient(45deg, transparent 75%, rgba(15, 23, 42, 0.05) 75%), 
+        linear-gradient(-45deg, transparent 75%, rgba(15, 23, 42, 0.05) 75%);
+      background-size: 60px 60px;
+      background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+    }
+    
+    .service-item {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .service-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: #1e40af;
+      transform: scaleY(0);
+      transition: transform 0.3s ease;
+    }
+    
+    .service-item:hover::before {
+      transform: scaleY(1);
+    }
+    
+    .service-item:hover {
+      transform: translateX(8px);
+      background-color: rgba(30, 64, 175, 0.02);
+    }
+    
+    .stats-card {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+    }
+    
+    .contact-card {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+      transform: rotate(45deg);
+    }
+    
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="bg-gray-50"><!-- Header -->
+  <header class="bg-gray-50 shadow-sm border-b border-gray-200 sticky top-0 z-50">
+   <div class="max-w-7xl mx-auto px-6 py-4">
+    <div class="flex justify-between items-center">
+     <div class="flex items-center space-x-4"><!-- Logo Space -->
+      <div class="w-16 h-16 bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center group hover:border-blue-400 transition-colors">
+       <div class="text-center">
+        <svg class="w-6 h-6 text-gray-400 mx-auto mb-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg><span class="text-xs text-gray-400 group-hover:text-blue-500">Logo</span>
+       </div>
+      </div>
+      <div>
+       <h1 id="firm-name" class="text-xl font-bold text-gray-900">Cipolla Advocacia</h1>
+       <p id="tagline" class="text-sm text-gray-600">Excelência jurídica desde 2004</p>
+      </div>
+     </div>
+     <nav class="hidden md:flex space-x-8"><a href="#sobre" class="text-gray-700 hover:text-blue-700 font-medium transition-colors">Sobre</a> <a href="#areas" class="text-gray-700 hover:text-blue-700 font-medium transition-colors">Áreas de Atuação</a> <a href="#contato" class="text-gray-700 hover:text-blue-700 font-medium transition-colors">Contato</a>
+     </nav><a href="#contato" class="bg-blue-700 hover:bg-blue-800 text-white px-6 py-2 rounded-lg font-medium transition-colors"> Fale Conosco </a>
+    </div>
+   </div>
+  </header><!-- Hero Section -->
+  <section class="bg-gray-50 py-20" style="background: linear-gradient(135deg, rgba(30, 64, 175, 0.03) 0%, rgba(248, 250, 252, 1) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+     <div>
+      <h2 id="hero-title" class="text-5xl font-bold text-gray-900 mb-6 leading-tight">Soluções Jurídicas Especializadas</h2>
+      <p id="hero-subtitle" class="text-xl text-gray-600 mb-8 leading-relaxed">Defendendo seus direitos com expertise e dedicação há mais de duas décadas</p>
+      <div class="flex flex-col sm:flex-row gap-4"><a href="#contato" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-center transition-colors"> Agendar Consulta </a> <a href="#areas" class="border-2 border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white px-8 py-4 rounded-lg font-semibold text-center transition-colors"> Nossas Especialidades </a>
+      </div>
+     </div>
+     <div class="relative"><!-- Hero Image Space -->
+      <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-2xl h-80 flex items-center justify-center mb-6 group hover:border-blue-400 transition-colors">
+       <div class="text-center">
+        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <p class="text-gray-500 group-hover:text-blue-500 font-medium">Imagem do Escritório</p>
+        <p class="text-sm text-gray-400 mt-1">Adicione uma foto profissional</p>
+       </div>
+      </div>
+      <div class="bg-gradient-to-br from-blue-700 to-blue-900 rounded-2xl p-8 text-white">
+       <div class="grid grid-cols-2 gap-6">
+        <div class="stats-card text-center p-6 rounded-xl text-gray-900">
+         <div class="text-3xl font-bold text-blue-700">
+          20+
+         </div>
+         <div class="text-sm font-medium">
+          Anos de Experiência
+         </div>
+        </div>
+        <div class="stats-card text-center p-6 rounded-xl text-gray-900">
+         <div class="text-3xl font-bold text-blue-700">
+          1000+
+         </div>
+         <div class="text-sm font-medium">
+          Casos Resolvidos
+         </div>
+        </div>
+        <div class="stats-card text-center p-6 rounded-xl text-gray-900">
+         <div class="text-3xl font-bold text-blue-700">
+          4
+         </div>
+         <div class="text-sm font-medium">
+          Áreas Especializadas
+         </div>
+        </div>
+        <div class="stats-card text-center p-6 rounded-xl text-gray-900">
+         <div class="text-3xl font-bold text-blue-700">
+          95%
+         </div>
+         <div class="text-sm font-medium">
+          Taxa de Sucesso
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- About Section -->
+  <section id="sobre" class="py-20 bg-gray-50" style="background: linear-gradient(45deg, rgba(30, 64, 175, 0.02) 0%, rgba(248, 250, 252, 1) 50%, rgba(30, 64, 175, 0.02) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-900 mb-4">Sobre o Escritório</h2>
+     <div class="section-divider max-w-24 mx-auto mb-6"></div>
+     <p class="text-xl text-gray-600 max-w-3xl mx-auto">Fundado em 2004, o escritório Cipolla Advocacia consolidou-se como referência em soluções jurídicas especializadas, oferecendo atendimento personalizado e estratégico para pessoas físicas e jurídicas.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+     <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Compromisso com a Excelência</h3>
+      <p class="text-gray-600">Buscamos sempre a melhor solução jurídica para cada caso, com ética e transparência.</p>
+     </div>
+     <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Atendimento Personalizado</h3>
+      <p class="text-gray-600">Cada cliente recebe atenção dedicada e estratégias jurídicas sob medida para suas necessidades.</p>
+     </div>
+     <div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200 text-center">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Agilidade e Eficiência</h3>
+      <p class="text-gray-600">Processos otimizados e tecnologia moderna para resultados rápidos e eficazes.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Services Section -->
+  <section id="areas" class="py-20 bg-gray-100">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-900 mb-4">Áreas de Atuação</h2>
+     <div class="section-divider max-w-24 mx-auto mb-6"></div>
+     <p class="text-xl text-gray-600 max-w-3xl mx-auto">Oferecemos serviços jurídicos especializados em diversas áreas do direito, sempre com foco na excelência e nos melhores resultados para nossos clientes.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12"><!-- Direito Empresarial -->
+     <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
+      <div class="flex items-center mb-6">
+       <div class="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900">Direito Empresarial</h3>
+      </div>
+      <div class="space-y-3">
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Contratos Empresariais</h4>
+        <p class="text-gray-600 text-sm">Elaboração e revisão de contratos comerciais</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Constituição de Empresas</h4>
+        <p class="text-gray-600 text-sm">Assessoria completa para abertura de empresas</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Fusões e Aquisições</h4>
+        <p class="text-gray-600 text-sm">Consultoria em operações de M&amp;A</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Proteção Patrimonial</h4>
+        <p class="text-gray-600 text-sm">Estratégias de preservação do patrimônio</p>
+       </div>
+      </div>
+     </div><!-- Direito Trabalhista -->
+     <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
+      <div class="flex items-center mb-6">
+       <div class="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900">Direito Trabalhista</h3>
+      </div>
+      <div class="space-y-3">
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Contratos de Trabalho</h4>
+        <p class="text-gray-600 text-sm">Elaboração e adequação de contratos trabalhistas</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Passivos Trabalhistas</h4>
+        <p class="text-gray-600 text-sm">Auditoria e regularização de passivos</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Advocacia Preventiva</h4>
+        <p class="text-gray-600 text-sm">Prevenção de conflitos trabalhistas</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Terceirização</h4>
+        <p class="text-gray-600 text-sm">Consultoria em processos de terceirização</p>
+       </div>
+      </div>
+     </div><!-- Direito Civil -->
+     <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
+      <div class="flex items-center mb-6">
+       <div class="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 0a1 1 0 100 2h.01a1 1 0 100-2H9zm2 0a1 1 0 100 2h.01a1 1 0 100-2H11z" clip-rule="evenodd" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900">Direito Civil</h3>
+      </div>
+      <div class="space-y-3">
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Contratos Civis</h4>
+        <p class="text-gray-600 text-sm">Elaboração e análise de contratos diversos</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Direito Imobiliário</h4>
+        <p class="text-gray-600 text-sm">Transações e regularização imobiliária</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Direito do Consumidor</h4>
+        <p class="text-gray-600 text-sm">Defesa dos direitos do consumidor</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Indenizações</h4>
+        <p class="text-gray-600 text-sm">Reparação de danos materiais e morais</p>
+       </div>
+      </div>
+     </div><!-- Direito da Família -->
+     <div class="bg-white rounded-2xl p-8 shadow-sm border border-gray-200">
+      <div class="flex items-center mb-6">
+       <div class="w-12 h-12 bg-blue-700 rounded-lg flex items-center justify-center mr-4">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewbox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z" />
+        </svg>
+       </div>
+       <h3 class="text-2xl font-bold text-gray-900">Direito da Família</h3>
+      </div>
+      <div class="space-y-3">
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Divórcio e Separação</h4>
+        <p class="text-gray-600 text-sm">Processos de dissolução matrimonial</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">União Estável</h4>
+        <p class="text-gray-600 text-sm">Reconhecimento e dissolução de união estável</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Sucessões</h4>
+        <p class="text-gray-600 text-sm">Inventários e planejamento sucessório</p>
+       </div>
+       <div class="service-item p-4 rounded-lg">
+        <h4 class="font-semibold text-gray-900 mb-1">Adoção</h4>
+        <p class="text-gray-600 text-sm">Processos de adoção e guarda</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials Section -->
+  <section class="py-20 bg-gray-50" style="background: linear-gradient(180deg, rgba(30, 64, 175, 0.01) 0%, rgba(248, 250, 252, 1) 30%, rgba(30, 64, 175, 0.04) 100%);">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-gray-900 mb-4">O que Nossos Clientes Dizem</h2>
+     <div class="section-divider max-w-24 mx-auto mb-6"></div>
+     <p class="text-xl text-gray-600 max-w-3xl mx-auto">A satisfação dos nossos clientes é nossa maior conquista. Veja alguns depoimentos de quem confia no nosso trabalho.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"><!-- Leonardo Brunetti -->
+     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+      <div class="flex items-center mb-4">
+       <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3"><span class="text-blue-700 font-semibold text-lg">LB</span>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gray-900">Leonardo Brunetti</h4>
+        <div class="flex text-yellow-400">
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+      <p class="text-gray-600 text-sm leading-relaxed">"Cipolla é um profissional excelente de vanguarda que presta um atendimento diferenciado, associado a um alto nível técnico."</p>
+     </div><!-- Fernanda Wenningkamp Wzorek -->
+     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+      <div class="flex items-center mb-4">
+       <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3"><span class="text-blue-700 font-semibold text-lg">FW</span>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gray-900">Fernanda Wenningkamp Wzorek</h4>
+        <div class="flex text-yellow-400">
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+      <p class="text-gray-600 text-sm leading-relaxed"><!-- Sem depoimento fornecido --></p>
+     </div><!-- Nathália Pimentel -->
+     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+      <div class="flex items-center mb-4">
+       <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3"><span class="text-blue-700 font-semibold text-lg">NP</span>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gray-900">Nathália Pimentel</h4>
+        <div class="flex text-yellow-400">
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+      <p class="text-gray-600 text-sm leading-relaxed"><!-- Sem depoimento fornecido --></p>
+     </div><!-- Luca Engineer -->
+     <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+      <div class="flex items-center mb-4">
+       <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-3"><span class="text-blue-700 font-semibold text-lg">LE</span>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gray-900">Luca Engineer</h4>
+        <div class="flex text-yellow-400">
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+         <svg class="w-4 h-4 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+         </svg>
+        </div>
+       </div>
+      </div>
+      <p class="text-gray-600 text-sm leading-relaxed"><!-- Sem depoimento fornecido --></p>
+     </div>
+    </div><!-- Overall Rating Summary -->
+    <div class="mt-16 text-center">
+     <div class="bg-blue-50 rounded-2xl p-8 max-w-md mx-auto">
+      <div class="flex justify-center items-center mb-4">
+       <div class="flex text-yellow-400 mr-3">
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+        <svg class="w-8 h-8 fill-current" viewbox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+        </svg>
+       </div><span class="text-3xl font-bold text-gray-900">5.0</span>
+      </div>
+      <p class="text-gray-600 font-medium">Avaliação média dos clientes</p>
+      <p class="text-sm text-gray-500 mt-1">Baseado em avaliações verificadas</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contato" class="py-20 bg-gray-900">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-16">
+     <h2 class="text-4xl font-bold text-white mb-4">Entre em Contato</h2>
+     <div class="section-divider max-w-24 mx-auto mb-6" style="background: linear-gradient(90deg, transparent 0%, #374151 50%, transparent 100%);"></div>
+     <p class="text-xl text-gray-300 max-w-3xl mx-auto">Estamos prontos para ajudá-lo com suas questões jurídicas. Entre em contato conosco e agende uma consulta.</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+     <div class="bg-white p-8 rounded-2xl text-gray-900 text-center shadow-lg border border-gray-200">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="currentColor" viewbox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2 text-gray-900">Telefone</h3>
+      <p id="phone-number" class="text-lg text-gray-700">(41) 3035-4789</p>
+     </div>
+     <div class="bg-white p-8 rounded-2xl text-gray-900 text-center shadow-lg border border-gray-200">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="currentColor" viewbox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /> <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2 text-gray-900">E-mail</h3><a id="email-link" href="mailto:contato@cipollaadvocacia.com.br" class="text-lg text-gray-700 hover:text-blue-700 transition-colors"> contato@cipollaadvocacia.com.br </a>
+     </div>
+     <div class="bg-white p-8 rounded-2xl text-gray-900 text-center shadow-lg border border-gray-200">
+      <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-8 h-8 text-blue-700" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+       </svg>
+      </div>
+      <h3 class="text-xl font-semibold mb-2 text-gray-900">Endereço</h3>
+      <p id="address" class="text-lg text-gray-700 mb-4">R. Marcelino Nogueira, 580 - Centro<br>
+       São José dos Pinhais - PR</p><!-- Google Maps Space -->
+      <div class="bg-gray-100 border-2 border-dashed border-gray-300 rounded-lg h-48 flex items-center justify-center group hover:border-blue-400 transition-colors">
+       <div class="text-center">
+        <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 4m0 13V4m0 0L9 7" />
+        </svg>
+        <p class="text-gray-500 group-hover:text-blue-500 font-medium">Google Maps</p>
+        <p class="text-sm text-gray-400 mt-1">Adicione iframe do Google Maps aqui</p>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="bg-white rounded-2xl p-8 shadow-xl">
+     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      <div>
+       <h3 class="text-2xl font-bold text-gray-900 mb-4">Agende sua Consulta</h3>
+       <p class="text-gray-600 mb-6">Nossa equipe está pronta para analisar seu caso e oferecer as melhores soluções jurídicas. Entre em contato conosco para agendar uma consulta personalizada.</p>
+       <div class="flex flex-col sm:flex-row gap-4"><a href="tel:+554130354789" class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-4 rounded-lg font-semibold text-center transition-colors"> Ligar Agora </a> <a href="https://wa.me/554130354789" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-lg font-semibold text-center transition-colors"> WhatsApp </a>
+       </div>
+      </div>
+      <div class="bg-gray-100 rounded-xl p-6">
+       <h4 class="font-semibold text-gray-900 mb-4">Horário de Atendimento</h4>
+       <div class="space-y-2 text-gray-600">
+        <div class="flex justify-between"><span>Segunda a Sexta:</span> <span>9h às 12h, 13h às 17h</span>
+        </div>
+        <div class="flex justify-between"><span>Sábados e Domingos:</span> <span>Fechado</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-950 text-gray-400 py-12">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+     <div>
+      <div class="flex items-center space-x-3 mb-4"><!-- Footer Logo Space -->
+       <div class="w-12 h-12 bg-gray-800 border border-dashed border-gray-600 rounded-lg flex items-center justify-center group hover:border-blue-400 transition-colors">
+        <svg class="w-5 h-5 text-gray-500 group-hover:text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+       </div><span class="text-white font-semibold">Cipolla Advocacia</span>
+      </div>
+      <p class="text-sm">Excelência jurídica desde 2004, oferecendo soluções especializadas com ética, transparência e dedicação aos nossos clientes.</p>
+     </div>
+     <div>
+      <h4 class="text-white font-semibold mb-4">Áreas de Atuação</h4>
+      <ul class="space-y-2 text-sm">
+       <li>Direito Empresarial</li>
+       <li>Direito Trabalhista</li>
+       <li>Direito Civil</li>
+       <li>Direito da Família</li>
+      </ul>
+     </div>
+     <div>
+      <h4 class="text-white font-semibold mb-4">Contato</h4>
+      <div class="space-y-2 text-sm">
+       <p>(41) 3035-4789</p>
+       <p>contato@cipollaadvocacia.com.br</p>
+       <p>R. Marcelino Nogueira, 580<br>
+        Centro, São José dos Pinhais - PR</p>
+      </div>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-sm">
+     <p>© 2024 Cipolla Advocacia. Todos os direitos reservados.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+    const defaultConfig = {
+      background_color: "#1e40af",
+      surface_color: "#ffffff",
+      text_color: "#111827",
+      primary_action_color: "#1e40af",
+      secondary_action_color: "#3b82f6",
+      firm_name: "Cipolla Advocacia",
+      tagline: "Excelência jurídica desde 2004",
+      hero_title: "Soluções Jurídicas Especializadas",
+      hero_subtitle: "Defendendo seus direitos com expertise e dedicação há mais de duas décadas",
+      phone_number: "(41) 3035-4789",
+      email: "contato@cipollaadvocacia.com.br",
+      address: "R. Marcelino Nogueira, 580 - Centro\nSão José dos Pinhais - PR",
+      font_family: "Inter",
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryActionColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryActionColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'Inter, system-ui, -apple-system, sans-serif';
+
+      // Apply colors
+      document.querySelectorAll('.bg-blue-700').forEach(el => {
+        el.style.backgroundColor = primaryActionColor;
+      });
+      document.querySelectorAll('.hover\\:bg-blue-800').forEach(el => {
+        el.addEventListener('mouseenter', () => el.style.backgroundColor = primaryActionColor + 'dd');
+        el.addEventListener('mouseleave', () => el.style.backgroundColor = primaryActionColor);
+      });
+      document.querySelectorAll('.text-blue-700').forEach(el => {
+        el.style.color = primaryActionColor;
+      });
+
+      // Apply font
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      // Apply font sizes
+      document.getElementById('firm-name').style.fontSize = `${baseSize * 1.25}px`;
+      document.getElementById('tagline').style.fontSize = `${baseSize * 0.875}px`;
+      document.getElementById('hero-title').style.fontSize = `${baseSize * 3}px`;
+      document.getElementById('hero-subtitle').style.fontSize = `${baseSize * 1.25}px`;
+
+      // Update text content
+      document.getElementById('firm-name').textContent = config.firm_name || defaultConfig.firm_name;
+      document.getElementById('tagline').textContent = config.tagline || defaultConfig.tagline;
+      document.getElementById('hero-title').textContent = config.hero_title || defaultConfig.hero_title;
+      document.getElementById('hero-subtitle').textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      document.getElementById('phone-number').textContent = config.phone_number || defaultConfig.phone_number;
+      
+      const email = config.email || defaultConfig.email;
+      const emailLink = document.getElementById('email-link');
+      emailLink.textContent = email;
+      emailLink.href = `mailto:${email}`;
+      
+      const address = config.address || defaultConfig.address;
+      document.getElementById('address').innerHTML = address.replace(/\n/g, '<br>');
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["firm_name", config.firm_name || defaultConfig.firm_name],
+        ["tagline", config.tagline || defaultConfig.tagline],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["phone_number", config.phone_number || defaultConfig.phone_number],
+        ["email", config.email || defaultConfig.email],
+        ["address", config.address || defaultConfig.address]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'998df69a24d29ad4',t:'MTc2MjE5NDg0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
